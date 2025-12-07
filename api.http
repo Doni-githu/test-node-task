@@ -1,0 +1,65 @@
+@admin_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzU4ODk1MzAwOGJhOWM5NjMzOGI0MSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2NTExNjA1MywiZXhwIjoxNzY1NzIwODUzfQ.9_ble1W76KPZd1m2bs-AgbTnRsk7WcIT-aHFUcH2ZLo
+@user_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzU4N2YwMzAwOGJhOWM5NjMzOGIzZCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzY1MTE1ODg4LCJleHAiOjE3NjU3MjA2ODh9.HSiveIxYfjuMMX5ZgeipJ_XgTxDoo25i5ciAUx6Fy2Y
+### REGISTER (success)
+POST http://localhost:8000/api/auth/register
+Content-Type: application/json
+
+{
+  "fio": "John Doe Stones",
+  "birth_date": "2004-03-21",
+  "email": "test712@example.com",
+  "password": "Qwerty123",
+  "role": "admin",
+  "status": "activated"
+}
+
+### REGISTER (email already exists)
+POST http://localhost:8000/api/auth/register
+Content-Type: application/json
+
+{
+  "fio": "John Doe",
+  "birth_date": "2004-03-21",
+  "email": "test@example.com",
+  "password": "qwerty123"
+}
+
+### LOGIN (success)
+POST http://localhost:8000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "qwerty123"
+}
+
+### LOGIN (wrong password)
+POST http://localhost:8000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "wrongpassword"
+}
+
+### LOGIN (user not found)
+POST http://localhost:8000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "unknown@example.com",
+  "password": "123456"
+}
+
+
+### PROTECTED ROUTE – VALID TOKEN
+GET http://localhost:8000/api/user/user
+Authorization: Bearer {{user_token}}
+
+### PROTECTED ROUTE – MISSING TOKEN
+GET http://localhost:8000/api/user/user
+
+### PROTECTED ROUTE - Admin gets all
+GET http://localhost:8000/api/user/all
+Authorization: Bearer {{admin_token}}
+

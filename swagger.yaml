@@ -1,0 +1,177 @@
+openapi: 3.0.0
+info:
+  title: User Auth API
+  version: 1.0.0
+  description: API for user registration, login, and admin actions
+servers:
+  - url: http://localhost:8000/api
+paths:
+  /auth/register:
+    post:
+      summary: User registration
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - fio
+                - birth_date
+                - email
+                - password
+              properties:
+                fio:
+                  type: string
+                  example: "John Doe"
+                birth_date:
+                  type: string
+                  format: date
+                  example: "2004-03-21"
+                email:
+                  type: string
+                  format: email
+                  example: "test@gmail.com"
+                password:
+                  type: string
+                  example: "qwerty123"
+                role:
+                  type: string
+                  enum: [user, admin]
+                  default: user
+                status:
+                  type: string
+                  enum: [active, banned]
+                  default: active
+      responses:
+        201:
+          description: User successfully registered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  userPublic:
+                    $ref: "#/components/schemas/UserPublic"
+        400:
+          description: Email already taken
+
+  /auth/login:
+    post:
+      summary: Login user
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  example: "test@gmail.com"
+                password:
+                  type: string
+                  example: "qwerty123"
+      responses:
+        200:
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  userPublic:
+                    $ref: "#/components/schemas/UserPublic"
+        400:
+          description: Wrong password
+        404:
+          description: User not found
+
+  /auth/{id}/block:
+    patch:
+      summary: Block a user (admin only)
+      tags:
+        - Users
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "67aa92fe19a1e1f219b9f60c"
+      responses:
+        200:
+          description: User banned
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "User banned"
+                  user:
+                    $ref: "#/components/schemas/UserPublic"
+        404:
+          description: User not found
+  /users/:
+    get:
+      summary: Get all users (admin only)
+      tags:
+        - Users
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: List of all users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserPublic'
+        '401':
+          description: Unauthorized, missing or invalid token
+        '403':
+          description: Forbidden, user is not admin
+
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    UserPublic:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "67aa92fe19a1e1f219b9f60c"
+        fio:
+          type: string
+          example: "John Doe"
+        email:
+          type: string
+          example: "john@gmail.com"
+        role:
+          type: string
+          example: "user"
+        status:
+          type: string
+          example: "active"
