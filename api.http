@@ -1,5 +1,5 @@
 @admin_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzU4ODk1MzAwOGJhOWM5NjMzOGI0MSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2NTExNjA1MywiZXhwIjoxNzY1NzIwODUzfQ.9_ble1W76KPZd1m2bs-AgbTnRsk7WcIT-aHFUcH2ZLo
-@user_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzU4N2YwMzAwOGJhOWM5NjMzOGIzZCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzY1MTE1ODg4LCJleHAiOjE3NjU3MjA2ODh9.HSiveIxYfjuMMX5ZgeipJ_XgTxDoo25i5ciAUx6Fy2Y
+@user_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzU4N2YwMzAwOGJhOWM5NjMzOGIzZCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzY1MTY1NTUxLCJleHAiOjE3NjU3NzAzNTF9.dkRpaxzfLh_Qnt4YVks12976qufeDbtLe4GaEmCOo9M
 ### REGISTER (success)
 POST http://localhost:8000/api/auth/register
 Content-Type: application/json
@@ -30,7 +30,7 @@ Content-Type: application/json
 
 {
   "email": "test@example.com",
-  "password": "qwerty123"
+  "password": "Qwerty123"
 }
 
 ### LOGIN (wrong password)
@@ -52,12 +52,14 @@ Content-Type: application/json
 }
 
 
-### PROTECTED ROUTE – VALID TOKEN
-GET http://localhost:8000/api/user/user
+### PROTECTED ROUTE - Not his profile
+GET http://localhost:8000/api/user/693588953008ba9c96338b41
 Authorization: Bearer {{user_token}}
 
-### PROTECTED ROUTE – MISSING TOKEN
-GET http://localhost:8000/api/user/user
+### PROTECTED ROUTE – his profile
+GET http://localhost:8000/api/user/693587f03008ba9c96338b3d
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzU4N2YwMzAwOGJhOWM5NjMzOGIzZCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzY1MTY1NDUzLCJleHAiOjE3NjU3NzAyNTN9.hnKK6lvVX2Dws06d3UBhf_wu69NlpUqvLAAEQcrg4Ek
+
 
 ### PROTECTED ROUTE - Admin gets all
 GET http://localhost:8000/api/user/all

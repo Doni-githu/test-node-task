@@ -1,5 +1,5 @@
 import {Router} from "express"
-import { auth, isAdmin } from "../middlewares/auth.ts";
+import { auth, canAccessUser, isAdmin } from "../middlewares/auth.ts";
 import User from "../models/user.ts";
 
 const router = Router()
@@ -8,7 +8,7 @@ router.get("/all", auth, isAdmin, async (req, res) => {
     return res.json(users);
 });
 
-router.get("/user", auth, async(req, res) => {
+router.get("/:id", auth, canAccessUser,async(req, res) => {
     const user = await User.findById(req.user?.id).select("-password -_id")
     return res.status(200).json(user)
 })
